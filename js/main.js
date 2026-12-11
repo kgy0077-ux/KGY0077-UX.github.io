@@ -47,6 +47,23 @@ function submitForm() {
     inputs.forEach(i => { i.value = ''; });
 }
 
+/* ── 모바일 하단 빠른 상담 바 (전화 · 카카오톡 · 상담 신청) ──
+   i18n.js 가 DOMContentLoaded 때 번역하므로 그 전에(스크립트 실행 즉시) 주입 */
+(function injectQuickBar() {
+    const p = decodeURIComponent(location.pathname);
+    if (p.includes('/admin/') || !document.querySelector('.footer')) return;
+    const consult = p.includes('/pages/') ? '../상담/index.html#contact' : 'pages/상담/index.html#contact';
+    const bar = document.createElement('nav');
+    bar.className = 'quick-bar';
+    bar.setAttribute('aria-label', '빠른 상담');
+    bar.innerHTML =
+        '<a href="tel:042-477-6764" class="qb-call"><span aria-hidden="true">📞</span><span data-i18n="qb.call">전화 상담</span></a>' +
+        '<a href="http://pf.kakao.com/_yHGjX" target="_blank" rel="noopener" class="qb-kakao"><span aria-hidden="true">💬</span><span data-i18n="qb.kakao">카카오톡</span></a>' +
+        '<a href="' + consult + '" class="qb-consult"><span aria-hidden="true">✉️</span><span data-i18n="qb.consult">상담 신청</span></a>';
+    document.body.appendChild(bar);
+    document.body.classList.add('has-quick-bar');
+})();
+
 const _obs = new IntersectionObserver(entries => {
     entries.forEach(e => {
         if (e.isIntersecting) {
@@ -167,7 +184,10 @@ const WeiminCMS = (function () {
 
     /* ── tel: 링크 업데이트 ── */
     function updateTelLinks(phone) {
+        /* 사무실 번호 링크만 교체 (휴대전화 링크는 그대로 둠) */
+        const officeDigits = D['office.phone'].replace(/[^0-9]/g, '');
         document.querySelectorAll('a[href^="tel:"]').forEach(a => {
+            if (a.getAttribute('href').replace(/[^0-9]/g, '') !== officeDigits) return;
             a.href = 'tel:' + phone.replace(/[^0-9]/g, '');
         });
     }
@@ -478,7 +498,7 @@ function openSvc(name) {
             <ol class="svc-steps">${stepsHtml}</ol>
             <div class="svc-cta">
                 <a href="tel:${phone.replace(/[^0-9]/g,'')}" class="btn-primary">📞 ${phone} 전화 상담</a>
-                <a href="#contact" onclick="closeSvc();setTimeout(()=>document.getElementById('contact').scrollIntoView({behavior:'smooth'}),100);return false;" class="btn-secondary">✉️ 상담 신청하기</a>
+                <a href="../상담/index.html?svc=${encodeURIComponent(name)}" class="btn-secondary">✉️ 상담 신청하기</a>
             </div>
         </div>`;
 
