@@ -960,3 +960,9 @@ body.homepage .footer { padding-top: 32px; }
     .home-trust { min-height: 96px; display: flex; align-items: center; padding: 0; }
     .home-trust > .container { width: 100%; }
 }
+
+/* ── 강점 띠: 항목 길이에 맞춰 칸 너비를 나눠 모두 한 줄로 ── */
+@media (min-width: 1080px) {
+    .trust-list { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 20px; }
+    .trust-list li { white-space: nowrap; }
+}
