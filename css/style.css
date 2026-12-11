@@ -953,3 +953,10 @@ body.homepage .footer { padding-top: 32px; }
     .hero-svc-item { min-width: 168px; padding: 13px 18px; gap: 12px; }
     .hero-svc-name { letter-spacing: 1px; }
 }
+
+/* ── 메인 첫 화면에 강점 띠(4개 항목)가 함께 보이도록 히어로 높이 조정 ── */
+@media (min-width: 861px) {
+    body.homepage .hero { min-height: calc(100vh - 68px - 96px); padding: 28px 0; }
+    .home-trust { min-height: 96px; display: flex; align-items: center; padding: 0; }
+    .home-trust > .container { width: 100%; }
+}
